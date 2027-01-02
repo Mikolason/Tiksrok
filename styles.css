@@ -135,14 +135,14 @@ body {
   max-height: 820px;
   border-radius: 18px;
   overflow: hidden;
-  background: #222;
+  background: #000000;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .video-card video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Lepiej wypełnia kadr niż contain */
+  object-fit: contain; /* Lepiej wypełnia kadr niż contain */
 }
 
 .video-info {
