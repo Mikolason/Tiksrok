@@ -575,3 +575,8 @@ body {
     font-size: 13px;
     color: #aaa;
 }
+
+video {
+  background-color: #000000;
+  object-fit: cover;
+}
