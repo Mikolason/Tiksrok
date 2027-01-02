@@ -2,7 +2,7 @@
   "name": "Tik srok",
   "short_name": "TikSrok",
   "start_url": "/index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#ffffff",
   "theme_color": "#ffd572",
   "icons": [
@@ -11,5 +11,9 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "id": "223",
+  "description": "Oficjalna aplikacja tiksrok",
+  "lang": "pl",
+  "orientation": "portrait"
 }
