@@ -1,0 +1,577 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #101010;
+  --surface: #181818;
+  --surface-hover: #292929;
+  --border: #303030;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --accent: #ffd572;
+  --danger: #d81e1e;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh; /* Lepsza obsługa paska adresu na telefonach */
+  overflow-x: hidden;
+}
+
+/* Elastyczny kontener zamiast sztywnego 370px */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 85px 16px 20px;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ========================= HEADER & NAV ========================= */
+.header {
+  height: 70px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navigation {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 16px;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.button:hover {
+  background: #3a3a3a;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+}
+
+/* ========================= SEARCH ========================= */
+.search-box {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px; /* Zapobiega automatycznemu przybliżaniu ekranu na iPhone */
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+}
+
+/* ========================= VIDEO ========================= */
+.video-wrapper {
+  width: 100%;
+  height: calc(100vh - 105px);
+  height: calc(100dvh - 105px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px; /* Idealna szerokość pionowego wideo na komputerze */
+  height: 100%;
+  max-height: 820px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Lepiej wypełnia kadr niż contain */
+}
+
+.video-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 80px 24px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  pointer-events: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  pointer-events: auto;
+}
+
+.profile img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--text);
+}
+
+.username {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.video-title {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.video-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 5;
+  background-color: rgba(24, 24, 24, 0.65);
+  backdrop-filter: blur(6px);
+  padding: 8px 4px;
+  border-radius: 16px;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 12px;
+  transition: 0.2s;
+  width: 50px;
+}
+
+.action-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.action-button .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.reaction-count {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.action-button.active {
+  background: var(--accent);
+  color: #000000;
+}
+
+#pineapple.active svg {
+  fill: #000000;
+  stroke: #000000;
+}
+
+/* ========================= PROFILE ========================= */
+.profile-header {
+  padding: 15px;
+}
+
+.profile-page {
+  margin: 85px auto 0;
+  width: 100%;
+  max-width: 850px;
+  padding: 20px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 10px;
+}
+
+.profile-pfp {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #333;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 10px 0;
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-stats strong {
+  font-size: 20px;
+}
+
+.profile-stats span {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ========================= ARBUZ & FOLLOWERS ========================= */
+.arbuz-button, #arbuz-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.arbuz-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.profile-followers-section {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.profile-followers-section h3 {
+  font-size: 13px;
+  margin: 5px 0;
+  opacity: 0.7;
+}
+
+#profile-followers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.profile-follower {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+#profile-followers p {
+  font-size: 11px;
+  opacity: 0.6;
+  margin: 3px;
+}
+
+/* ========================= PROFILE VIDEOS ========================= */
+.profile-videos-section {
+  margin-top: 30px;
+}
+
+.profile-videos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-video-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.12);
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.profile-video-card:hover {
+  background: rgba(128, 128, 128, 0.22);
+}
+
+.profile-video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #222;
+}
+
+.profile-video-play {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.profile-video-title,
+.profile-video-card h3 {
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ========================= COMMENTS PANEL ========================= */
+.comments-panel {
+  position: fixed;
+  z-index: 9999;
+  right: 24px;
+  bottom: 24px;
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  height: 75vh;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  color: white;
+  background: var(--surface);
+  border: 1px solid #444;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+.comments-panel[hidden] {
+  display: none;
+}
+
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.comments-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#close-comments {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.comment-item {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface-hover);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.comment-username {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+#comment-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+#comment-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #303030;
+  color: white;
+  font-size: 16px;
+}
+
+#comment-form button {
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: var(--accent);
+  color: black;
+  font-weight: bold;
+}
+
+/* ========================= SETTINGS ========================= */
+.settingDiv {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.settingDiv .settingBtn {
+  width: 100%;
+  max-width: 500px; /* Zamiast sztywnego width: 500px */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.settingDiv .settingBtn .button {
+  min-height: 56px;
+}
+
+/* ========================= MEDIA QUERIES (TELEFONY) ========================= */
+@media (max-width: 600px) {
+  .header {
+    height: 60px;
+  }
+
+  .navigation {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .navigation .button {
+    flex: 1;
+    padding: 10px;
+  }
+
+  /* Na telefonie film wypełnia cały ekran bez zbędnych ramek */
+  .container {
+    padding: 60px 0 0 0;
+  }
+
+  .video-wrapper {
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+  }
+
+  .video-card {
+    max-width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .video-title {
+    font-size: 16px;
+  }
+
+  /* Komentarze wysuwają się z dołu jak w prawdziwym TikToku */
+  .comments-panel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 70dvh;
+    border-radius: 20px 20px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .profile-page {
+    margin-top: 60px;
+    padding: 12px;
+  }
+
+  .profile-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.profile-video-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.profile-video-title {
+    margin-bottom: 5px;
+}
+
+.profile-video-card p {
+    margin-top: 0;
+    font-size: 13px;
+    color: #aaa;
+}

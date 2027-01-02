@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil użytkownika</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+            <button class="button" type="button" onclick="location.href='index.html';">
+                <i class="fi fi-rs-home"></i>
+            </button>
+
+            <button class="button" type="button" onclick="location.href='ustawienia.html';">
+                <i class="fi fi-rs-settings"></i>
+            </button>
+
+            <button class="button" type="button" >
+                <i class="fi fi-rs-user"></i>
+            </button>
+
+            <button class="button" type="button" style="background-color: #ffd572; color: black;">
+                <i class="fi fi-rs-search"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+
+        
+        <input type="text" name="search" id="search" placeholder="Wyszukaj" class="button">
+
+        <section class="profile-videos-section">
+            <h2>Filmy</h2>
+
+            <div id="profile-videos" class="profile-videos">
+                <p>Ładowanie filmów...</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="search.js"></script>
+
+</body>
+
+</html>

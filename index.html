@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tik Srok</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel="manifest" href="manifest.json">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+            <button class="button" id="home-button" type="button" style="background-color: #ffd572; color: black;">
+                <i class="fi fi-rs-home"></i>
+            </button>
+
+            <button class="button" id="home-button" type="button" onclick="location.href='ustawienia.html';">
+                <i class="fi fi-rs-settings"></i>
+            </button>
+
+            <button class="button" type="button" onclick="location.href='konto.html';">
+                <i class="fi fi-rs-user"></i>
+            </button>
+
+            <button class="button" id="search-button" type="button" onclick="location.href='search.html';">
+                <i class="fi fi-rs-search"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="home" class="tab active">
+
+            <section id="home" class="tab active">
+
+                <div class="video-wrapper">
+
+                    <article class="video-card">
+
+                        <video id="main-video" autoplay loop playsinline preload="none"></video>
+
+                        <div class="video-info">
+
+                            <div class="profile">
+                                <span class="username" id="video-username"></span>
+                            </div>
+
+                            <h2 class="video-title" id="video-title"></h2>
+
+                        </div>
+
+                        <div class="video-actions">
+
+                            <button class="action-button" id="pineapple" type="button" aria-label="Pineapple"
+                                aria-pressed="false">
+                                <i class="fi fi-rs-pineapple-alt"></i>
+                                <span class="reaction-count" id="pineapple-count">0</span>
+                            </button>
+
+                            <button class="action-button" id="dislike" type="button" aria-label="Dislike"
+                                aria-pressed="false">
+
+                                <i class="fi fi-rs-hand"></i>
+
+                                <span class="reaction-count" id="dislike-count">0</span>
+                            </button>
+
+                            <button class="action-button" id="comment" type="button" aria-label="Comment"
+                                aria-pressed="false">
+
+                                <i class="fi fi-rs-comment"></i>
+
+                                <span class="reaction-count" id="comment-count">0</span>
+                            </button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+
+    <div id="comments-panel" class="comments-panel" hidden>
+        <div class="comments-header">
+            <h2>Komentarze</h2>
+            <button id="close-comments" type="button">✕</button>
+        </div>
+
+        <div id="comments-list" class="comments-list">
+            Brak komentarzy.
+        </div>
+
+        <form id="comment-form">
+            <input id="comment-input" type="text" maxlength="500" placeholder="Dodaj komentarz..." autocomplete="off" required>
+            <button type="submit"><i class="fi fi-rs-paper-plane"></i></button>
+        </form>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

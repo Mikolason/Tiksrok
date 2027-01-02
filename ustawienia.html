@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustawienia — TikSrok</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <button class="button" id="home-button" type="button" onclick="location.href='index.html';">
+                <i class="fi fi-rs-home"></i>
+            </button>
+
+            <button class="button" id="home-button" type="button" style="background-color: #ffd572; color: black;">
+                <i class="fi fi-rs-settings"></i>
+            </button>
+
+            <button class="button" type="button">
+                <i class="fi fi-rs-user"></i>
+            </button>
+
+            <button class="button" id="search-button" type="button" onclick="location.href='search.html';">
+                <i class="fi fi-rs-search"></i>
+            </button>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="settingDiv">
+            <img id="profile-pfp" class="profile-pfp"
+                src="https://bkuvgnlvcxiqhjqhbutu.supabase.co/storage/v1/object/public/Data/PFP/defalut.png"
+                alt="Zdjęcie profilowe">
+            <h1 id="username">Ładowanie...</h1>
+
+            <p id="message" aria-live="polite"></p>
+
+            <div class="settingBtn">  
+                <button id="add" class="button" style="background-color: var(--accent); color: black;">
+                    Dodaj TikSroka
+                </button>
+
+                <button id="name" class="button">
+                    Zmień nazwę użytkownika
+                </button>
+                
+                <button id="pfp" class="button">
+                    Zmień zdjęcie profilowe
+                </button>
+
+                <button id="logout" class="button" style="background-color: var(--danger); color: black;">
+                    Wyloguj się
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="ustawienia.js"></script>
+</body>
+
+</html>

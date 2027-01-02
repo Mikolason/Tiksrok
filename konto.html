@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konto — TikSrok</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #101010;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(420px, 100%);
+      padding: 25px;
+      background: #1d1d1d;
+      border: 1px solid #383838;
+      border-radius: 16px;
+    }
+
+    h1 { margin-top: 0; }
+
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 7px 0;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input {
+      background: #303030;
+      color: white;
+    }
+
+    button {
+      background: white;
+      color: #111;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #message {
+      min-height: 22px;
+      color: #ccc;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #444;
+      margin: 25px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TikSrok</h1>
+
+    <h2>Logowanie</h2>
+
+    <form id="login-form">
+      <input id="login-email" type="email"
+        placeholder="E-mail" required>
+
+      <input id="login-password" type="password"
+        placeholder="Hasło">
+
+      <button type="submit">Zaloguj się</button>
+    </form>
+
+    <hr>
+
+    <h2>Utwórz konto</h2>
+
+    <form id="register-form">
+      <input id="register-username" type="text"
+        placeholder="Nazwa użytkownika"
+        minlength="3" maxlength="24" required>
+
+      <input id="register-email" type="email"
+        placeholder="E-mail" required>
+
+      <input id="register-password" type="password"
+        placeholder="Hasło (minimum 8 znaków)"
+        minlength="8" required>
+
+      <button type="submit">Utwórz konto</button>
+    </form>
+
+    <p id="message" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="konto.js"></script>
+</body>
+</html>
